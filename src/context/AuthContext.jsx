@@ -4,15 +4,13 @@ const AuthContext = createContext();
 
 const ACCOUNTS = [
   { username: 'admin', password: 'admin123', name: 'Ahmed Hassan', role: 'admin' },
-  { username: 'owner', password: 'owner123', name: 'Mona Adel', role: 'owner' },
-  { username: 'student', password: 'student123', name: 'Youssef Ali', role: 'student' }
+  { username: 'test', password: 'test123', name: 'Test Student', role: 'student' }
 ];
 
 const STORAGE_KEY = 'reactstore-session';
 
 export const homeForRole = (role) => {
   if (role === 'admin') return '/add-product';
-  if (role === 'owner') return '/cart';
   return '/';
 };
 
