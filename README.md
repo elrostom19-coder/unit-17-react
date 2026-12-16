@@ -53,3 +53,22 @@ The session is kept in `localStorage`, so a refresh keeps you signed in, and Log
 | `src/context/AuthContext.jsx` | Three demo accounts, `localStorage` session, `useAuth` hook |
 | `src/pages/Catalog.jsx` | Search, category filter and add-to-cart over the lifted products |
 | `src/pages/Login.jsx` | Sign-in form |
+
+## Live demo (GitHub Pages)
+
+https://elrostom19-coder.github.io/unit-17-react/
+
+The site is built with `base: '/unit-17-react/'` and the router uses that base, so
+deep links such as `/add-product` and `/cart` work on Pages. `dist/index.html` is
+copied to `dist/404.html` so GitHub Pages serves the app for any path instead of a
+plain 404 page.
+
+To publish a new build:
+
+```bash
+npm run build
+cp dist/index.html dist/404.html && touch dist/.nojekyll
+# then push the contents of dist/ to the gh-pages branch
+```
+
+Local development still runs from the site root: `npm run dev` -> http://localhost:5173
