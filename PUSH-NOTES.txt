@@ -1,6 +1,6 @@
 Push notes
 
-main: source, already committed here (fast-forward from remote main 4f6bd02).
+main: source, committed here as 4c05a64 on top of remote main 2628dab (fast-forward).
 gh-pages: the contents of ./dist only.
 
 Read the token into a shell variable named TOKEN from the vault file, then from this folder:
@@ -11,7 +11,8 @@ Then from the dist folder:
 
   git init -q -b gh-pages .
   git add -A
-  git -c user.email=239659561+elrostom19-coder@users.noreply.github.com -c user.name="Yehya Rostom" commit -q -m "Deploy navbar with Products link"
+  git -c user.email=239659561+elrostom19-coder@users.noreply.github.com -c user.name="Yehya Rostom" commit -q -m "Deploy Products link next to the theme toggle"
   git push -f "https://x-access-token:$TOKEN@github.com/elrostom19-coder/unit-17-react.git" gh-pages
 
-Expected asset: index-BiXfbjgl.js
+Expected asset: index-CUXc1DCn.js
+Do not delete the stored vault entry; only remove any temporary file you copy.
