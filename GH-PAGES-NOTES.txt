@@ -1,0 +1,13 @@
+Publish the already-built site to gh-pages. Nothing else.
+
+The zip holds ./dist, built from the current main (4f6bd02) of
+https://github.com/elrostom19-coder/unit-17-react - do not rebuild, do not touch main.
+
+Read the token into a shell variable named TOKEN from the vault file, then from inside dist:
+
+  git init -q -b gh-pages .
+  git add -A
+  git -c user.email=239659561+elrostom19-coder@users.noreply.github.com -c user.name="Yehya Rostom" commit -q -m "Deploy sample catalog build"
+  git push -f "https://x-access-token:$TOKEN@github.com/elrostom19-coder/unit-17-react.git" gh-pages
+
+Expected asset names: index-1D12pVpL.js and index-CvLIog5K.css.

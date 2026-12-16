@@ -22,9 +22,9 @@ function NavigationBar({ isDarkMode, setIsDarkMode }) {
   };
 
   return (
-    <nav className="navbar navbar-dark bg-dark px-4 mb-4">
+    <nav className="navbar navbar-dark bg-dark px-4 mb-4 flex-wrap gap-2">
       <Link className="navbar-brand" to={user ? homeForRole(user.role) : '/login'}>ReactStore SPA</Link>
-      <Link className="nav-link" to="/">Catalog</Link>
+      <Link className="nav-link" to="/">Products</Link>
       {user && user.role === 'admin' && <Link className="nav-link" to="/add-product">Add Product</Link>}
       <Link className="nav-link" to="/cart">
         Cart <span className="badge bg-primary">{totalItems}</span>
