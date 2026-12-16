@@ -24,7 +24,6 @@ function NavigationBar({ isDarkMode, setIsDarkMode }) {
   return (
     <nav className="navbar navbar-dark bg-dark px-4 mb-4 flex-wrap gap-2">
       <Link className="navbar-brand" to={user ? homeForRole(user.role) : '/login'}>ReactStore SPA</Link>
-      <Link className="nav-link" to="/">Products</Link>
       {user && user.role === 'admin' && <Link className="nav-link" to="/add-product">Add Product</Link>}
       <Link className="nav-link" to="/cart">
         Cart <span className="badge bg-primary">{totalItems}</span>
@@ -33,10 +32,14 @@ function NavigationBar({ isDarkMode, setIsDarkMode }) {
         <div className="d-flex align-items-center gap-3">
           <span className="navbar-text text-white">Hi, {user.name} ({user.role})</span>
           <button className="btn btn-outline-light btn-sm" onClick={handleLogout}>Logout</button>
+          <Link className="nav-link" to="/">Products</Link>
           <ThemeToggle isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
         </div>
       ) : (
-        <ThemeToggle isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
+        <div className="d-flex align-items-center gap-3">
+          <Link className="nav-link" to="/">Products</Link>
+          <ThemeToggle isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
+        </div>
       )}
     </nav>
   );
