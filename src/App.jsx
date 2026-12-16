@@ -86,7 +86,7 @@ export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
-        <Router>
+        <Router basename={import.meta.env.BASE_URL}>
           <div style={{ minHeight: '100vh', backgroundColor: isDarkMode ? '#0f172a' : '#f8fafc' }}>
             <NavigationBar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
             <div className="container pb-5">
