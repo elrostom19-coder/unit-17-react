@@ -8,6 +8,7 @@ import Login from './pages/Login';
 import AddProductForm from './components/AddProductForm';
 import ProtectedRoute from './components/ProtectedRoute';
 import { ThemeToggle } from './components/ThemeToggle';
+import sampleProducts from './data/sampleProducts';
 
 function NavigationBar({ isDarkMode, setIsDarkMode }) {
   const { state } = useCart();
@@ -70,13 +71,37 @@ function CartPage() {
 
 export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // The bundled sample catalog is the starting state, so products are on screen on the
+  // very first render and never depend on the network. The fakestoreapi request below
+  // upgrades it to the live catalog when it succeeds.
+  const [products, setProducts] = useState(sampleProducts);
+  const [usingSampleData, setUsingSampleData] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const loadProducts = () => {
+    setLoading(true);
+    axios.get('https://fakestoreapi.com/products')
+      .then(res => {
+        const liveProducts = Array.isArray(res.data) ? res.data : [];
+        if (liveProducts.length > 0) {
+          setProducts(liveProducts);
+          setUsingSampleData(false);
+        } else {
+          setProducts(sampleProducts);
+          setUsingSampleData(true);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('API Error:', err);
+        setProducts(sampleProducts);
+        setUsingSampleData(true);
+        setLoading(false);
+      });
+  };
 
   useEffect(() => {
-    axios.get('https://fakestoreapi.com/products')
-      .then(res => { setProducts(res.data); setLoading(false); })
-      .catch(err => { console.error('API Error:', err); setLoading(false); });
+    loadProducts();
   }, []);
 
   const handleAddProduct = (newProduct) => {
@@ -96,7 +121,12 @@ export default function App() {
                   path="/"
                   element={
                     <ProtectedRoute>
-                      <Catalog products={products} loading={loading} />
+                      <Catalog
+                        products={products}
+                        loading={loading}
+                        usingSampleData={usingSampleData}
+                        onRetry={loadProducts}
+                      />
                     </ProtectedRoute>
                   }
                 />
